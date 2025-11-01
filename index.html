@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Чат</title>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<main class="page">
+    <!-- Панель с кнопками -->
+    <section class="panel" aria-label="Кнопки действий">
+        <div class="buttons">
+            <button id="toggleBtn" class="icon-btn" aria-label="Поменять иконку" aria-pressed="false">
+                <!-- icon_01 -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon--off bi bi-arrow-down-left-circle"
+                     viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path fill-rule="evenodd"
+                          d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-5.904-2.854a.5.5 0 1 1 .707.708L6.707 9.95h2.768a.5.5 0 1 1 0 1H5.5a.5.5 0 0 1-.5-.5V6.475a.5.5 0 1 1 1 0v2.768z"/>
+                </svg>
+                <!-- icon_02 -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon--on bi bi-arrow-down-left-circle-fill"
+                     viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M16 8A8 8 0 1 0 0 8a8 8 0 0 0 16 0m-5.904-2.803a.5.5 0 1 1 .707.707L6.707 10h2.768a.5.5 0 0 1 0 1H5.5a.5.5 0 0 1-.5-.5V6.525a.5.5 0 1 1 1 0v2.768z"/>
+                </svg>
+            </button>
+
+            <!-- Кнопка №2 -->
+            <button id="infoBtn" class="icon-btn icon-btn--info"
+                    aria-label="Показать размеры окна"
+                    data-tooltip="Показывает размеры окна через alert">
+                <span class="icon-label" aria-hidden="true">i</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Чат  -->
+    <section class="chat" aria-label="Чат">
+        <header class="chat__header">
+            <div class="chat__title">Чат</div>
+            <div id="chatStatus" class="chat__status" role="status" aria-live="polite">Отключено</div>
+        </header>
+
+        <!-- Управление WebSocket -->
+        <div class="ws-controls">
+            <select id="wsPreset" class="ws-select" aria-label="Выбрать публичный эхо-сервер">
+                <option value="wss://ws.ifelse.io">wss://ws.ifelse.io (по умолчанию)</option>
+                <option value="wss://ws.postman-echo.com/raw">wss://ws.postman-echo.com/raw</option>
+                <option value="wss://socketsbay.com/wss/v2/1/demo/">wss://socketsbay.com/wss/v2/1/demo/</option>
+            </select>
+            <input id="wsUrl" class="ws-input" type="text"
+                   placeholder="или свой wss://endpoint"
+                   aria-label="Произвольный WebSocket URL"/>
+            <button id="connectBtn" class="btn btn--connect" type="button">Подключить</button>
+        </div>
+
+        <div id="chatWindow" class="chat__window" aria-live="polite" aria-relevant="additions"></div>
+
+        <form id="chatForm" class="chat__controls" autocomplete="off">
+            <input id="chatInput" class="chat__input" type="text" placeholder="Введите сообщение…"
+                   aria-label="Сообщение" required/>
+            <button type="submit" class="btn btn--send">Отправить</button>
+            <button type="button" id="geoBtn" class="btn btn--geo" title="Отправить геолокацию">Геолокация</button>
+        </form>
+
+        <p class="chat__hint">
+            Если не коннектится: попробуйте другой пресет.
+        </p>
+    </section>
+</main>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
